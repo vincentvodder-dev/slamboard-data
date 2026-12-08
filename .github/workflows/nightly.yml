@@ -26,19 +26,27 @@ jobs:
   draft:
     needs: publish            # drafting problems can never stop the data from being published
     runs-on: ubuntu-latest
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
     steps:
+      - name: Skip drafting when no Claude key is set
+        if: env.ANTHROPIC_API_KEY == ''
+        run: echo "No ANTHROPIC_API_KEY secret - skipping story drafts. Add the secret to turn drafting on."
       - uses: actions/checkout@v4
+        if: env.ANTHROPIC_API_KEY != ''
         with:
           ref: main
       - uses: actions/setup-python@v5
+        if: env.ANTHROPIC_API_KEY != ''
         with:
           python-version: "3.12"
       - run: pip install -r requirements.txt
+        if: env.ANTHROPIC_API_KEY != ''
       - name: Draft and fact-check stories with Claude
-        env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        if: env.ANTHROPIC_API_KEY != ''
         run: python scripts/draft_stories.py --days "${{ inputs.days || '7' }}" --max "${{ inputs.max || '3' }}"
       - name: Save drafts for review
+        if: env.ANTHROPIC_API_KEY != ''
         run: |
           git config user.name "slamboard-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
