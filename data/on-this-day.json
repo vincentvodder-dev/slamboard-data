@@ -1,0 +1,72 @@
+[
+  {
+    "id": "1973-09-20-battle-of-the-sexes",
+    "month": 9,
+    "day": 20,
+    "year": 1973,
+    "title": "Battle of the Sexes",
+    "text": "Billie Jean King beat Bobby Riggs 6-4 6-3 6-3 in front of more than 30,000 fans at the Houston Astrodome.",
+    "approved": true,
+    "author": "human"
+  },
+  {
+    "id": "1988-10-01-golden-slam",
+    "month": 10,
+    "day": 1,
+    "year": 1988,
+    "title": "The Golden Slam",
+    "text": "Steffi Graf won Olympic gold in Seoul, adding it to all four Slam titles in the same year.",
+    "approved": true,
+    "author": "human"
+  },
+  {
+    "id": "2008-07-06-wimbledon-final",
+    "month": 7,
+    "day": 6,
+    "year": 2008,
+    "title": "Wimbledon's greatest final?",
+    "text": "Rafael Nadal beat Roger Federer 6-4 6-4 6-7 6-7 9-7 as darkness fell on Centre Court.",
+    "approved": true,
+    "author": "human"
+  },
+  {
+    "id": "2010-06-24-isner-mahut",
+    "month": 6,
+    "day": 24,
+    "year": 2010,
+    "title": "70-68",
+    "text": "John Isner finally beat Nicolas Mahut after 11 hours and 5 minutes, spread over three days at Wimbledon.",
+    "approved": true,
+    "author": "human"
+  },
+  {
+    "id": "2012-01-29-longest-slam-final",
+    "month": 1,
+    "day": 29,
+    "year": 2012,
+    "title": "The longest Slam final",
+    "text": "Novak Djokovic beat Rafael Nadal in Melbourne after 5 hours and 53 minutes.",
+    "approved": true,
+    "author": "human"
+  },
+  {
+    "id": "2019-07-14-wimbledon-tiebreak",
+    "month": 7,
+    "day": 14,
+    "year": 2019,
+    "title": "Two match points saved",
+    "text": "Novak Djokovic beat Roger Federer in the first Wimbledon final decided by a tiebreak at 12-12 in the fifth set.",
+    "approved": true,
+    "author": "human"
+  },
+  {
+    "id": "2022-06-05-nadal-14th-rg",
+    "month": 6,
+    "day": 5,
+    "year": 2022,
+    "title": "Number 14 in Paris",
+    "text": "Rafael Nadal won his 14th Roland Garros title, beating Casper Ruud in the final.",
+    "approved": false,
+    "author": "human"
+  }
+]

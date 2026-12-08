@@ -1,0 +1,236 @@
+[
+  {
+    "id": "2027-ao",
+    "name": "Australian Open",
+    "city": "Melbourne",
+    "country": "AU",
+    "tours": [
+      "ATP",
+      "WTA"
+    ],
+    "category": "grandSlam",
+    "surface": "hard",
+    "start": "2027-01-17",
+    "end": "2027-01-31",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-doha-w",
+    "name": "Qatar Open",
+    "city": "Doha",
+    "country": "QA",
+    "tours": [
+      "WTA"
+    ],
+    "category": "wta1000",
+    "surface": "hard",
+    "start": "2027-02-07",
+    "end": "2027-02-13",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-dubai-w",
+    "name": "Dubai Tennis Championships",
+    "city": "Dubai",
+    "country": "AE",
+    "tours": [
+      "WTA"
+    ],
+    "category": "wta1000",
+    "surface": "hard",
+    "start": "2027-02-14",
+    "end": "2027-02-20",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-indian-wells",
+    "name": "Indian Wells",
+    "city": "Indian Wells",
+    "country": "US",
+    "tours": [
+      "ATP",
+      "WTA"
+    ],
+    "category": "masters1000",
+    "surface": "hard",
+    "start": "2027-03-03",
+    "end": "2027-03-14",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-miami",
+    "name": "Miami Open",
+    "city": "Miami",
+    "country": "US",
+    "tours": [
+      "ATP",
+      "WTA"
+    ],
+    "category": "masters1000",
+    "surface": "hard",
+    "start": "2027-03-16",
+    "end": "2027-03-28",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-madrid",
+    "name": "Madrid Open",
+    "city": "Madrid",
+    "country": "ES",
+    "tours": [
+      "ATP",
+      "WTA"
+    ],
+    "category": "masters1000",
+    "surface": "clay",
+    "start": "2027-04-21",
+    "end": "2027-05-02",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-rome",
+    "name": "Italian Open",
+    "city": "Rome",
+    "country": "IT",
+    "tours": [
+      "ATP",
+      "WTA"
+    ],
+    "category": "masters1000",
+    "surface": "clay",
+    "start": "2027-05-05",
+    "end": "2027-05-16",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-rg",
+    "name": "Roland Garros",
+    "city": "Paris",
+    "country": "FR",
+    "tours": [
+      "ATP",
+      "WTA"
+    ],
+    "category": "grandSlam",
+    "surface": "clay",
+    "start": "2027-05-23",
+    "end": "2027-06-06",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-wimbledon",
+    "name": "Wimbledon",
+    "city": "London",
+    "country": "GB",
+    "tours": [
+      "ATP",
+      "WTA"
+    ],
+    "category": "grandSlam",
+    "surface": "grass",
+    "start": "2027-06-28",
+    "end": "2027-07-11",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-canada",
+    "name": "Canadian Open",
+    "city": "Montreal / Toronto",
+    "country": "CA",
+    "tours": [
+      "ATP",
+      "WTA"
+    ],
+    "category": "masters1000",
+    "surface": "hard",
+    "start": "2027-08-01",
+    "end": "2027-08-12",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-cincinnati",
+    "name": "Cincinnati Open",
+    "city": "Cincinnati",
+    "country": "US",
+    "tours": [
+      "ATP",
+      "WTA"
+    ],
+    "category": "masters1000",
+    "surface": "hard",
+    "start": "2027-08-12",
+    "end": "2027-08-23",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-uso",
+    "name": "US Open",
+    "city": "New York",
+    "country": "US",
+    "tours": [
+      "ATP",
+      "WTA"
+    ],
+    "category": "grandSlam",
+    "surface": "hard",
+    "start": "2027-08-30",
+    "end": "2027-09-12",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-beijing-w",
+    "name": "China Open",
+    "city": "Beijing",
+    "country": "CN",
+    "tours": [
+      "WTA"
+    ],
+    "category": "wta1000",
+    "surface": "hard",
+    "start": "2027-09-29",
+    "end": "2027-10-10",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-shanghai",
+    "name": "Shanghai Masters",
+    "city": "Shanghai",
+    "country": "CN",
+    "tours": [
+      "ATP"
+    ],
+    "category": "masters1000",
+    "surface": "hard",
+    "start": "2027-10-06",
+    "end": "2027-10-17",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-wuhan-w",
+    "name": "Wuhan Open",
+    "city": "Wuhan",
+    "country": "CN",
+    "tours": [
+      "WTA"
+    ],
+    "category": "wta1000",
+    "surface": "hard",
+    "start": "2027-10-11",
+    "end": "2027-10-17",
+    "datesConfirmed": false
+  },
+  {
+    "id": "2027-paris",
+    "name": "Paris Masters",
+    "city": "Paris",
+    "country": "FR",
+    "tours": [
+      "ATP"
+    ],
+    "category": "masters1000",
+    "surface": "hard",
+    "start": "2027-10-25",
+    "end": "2027-10-31",
+    "datesConfirmed": false
+  }
+]

@@ -1,0 +1,46 @@
+# Validates the data and publishes app-data.json to GitHub Pages.
+# If validation fails, nothing is deployed: yesterday's file stays live and GitHub emails you.
+name: Publish data
+
+on:
+  push:
+    branches: [main]
+    paths: ["data/**"]       # you edited a data file on github.com
+  workflow_dispatch:          # "Run workflow" button
+  workflow_call:              # used by the nightly and approve workflows
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main           # always publish the newest data, including just-approved stories
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate and build app-data.json
+        run: python scripts/build.py --out public/app-data.json --previous-url "${{ vars.PUBLISHED_URL }}"
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

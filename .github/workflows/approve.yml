@@ -1,0 +1,43 @@
+# Approve (or reject) AI-drafted stories listed in REVIEW.md, then publish.
+name: Approve stories
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: "approve or reject"
+        type: choice
+        options: [approve, reject]
+        default: approve
+      ids:
+        description: 'Story ids from REVIEW.md, comma-separated – or "all-confirmed"'
+        required: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Update stories
+        env:
+          ACTION: ${{ inputs.action }}
+          IDS: ${{ inputs.ids }}
+        run: python scripts/approve.py "$ACTION" "$IDS"
+      - name: Save
+        run: |
+          git config user.name "slamboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/on-this-day.json REVIEW.md
+          git diff --cached --quiet || { git commit -m "Review: ${{ inputs.action }} stories" && git push; }
+
+  publish:
+    needs: update
+    uses: ./.github/workflows/publish.yml

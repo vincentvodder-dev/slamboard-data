@@ -1,0 +1,46 @@
+# Runs every night: publishes fresh data, then asks Claude to draft stories for the coming days.
+# Drafts are saved for your review and never shown in the app until you approve them.
+name: Nightly
+
+on:
+  schedule:
+    - cron: "15 3 * * *"      # 03:15 UTC = 04:15 Danish winter time
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Draft stories for this many days ahead"
+        default: "7"
+      max:
+        description: "Draft at most this many stories"
+        default: "3"
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+jobs:
+  publish:
+    uses: ./.github/workflows/publish.yml
+
+  draft:
+    needs: publish            # drafting problems can never stop the data from being published
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: Draft and fact-check stories with Claude
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/draft_stories.py --days "${{ inputs.days || '7' }}" --max "${{ inputs.max || '3' }}"
+      - name: Save drafts for review
+        run: |
+          git config user.name "slamboard-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/on-this-day.json REVIEW.md
+          git diff --cached --quiet || { git commit -m "Draft On This Day stories for review" && git push; }
